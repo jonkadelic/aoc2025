@@ -3,6 +3,7 @@ use std::{fs::File, io::Read, path::{Path, PathBuf}};
 use owo_colors::OwoColorize;
 
 mod day_1;
+mod day_2;
 
 #[derive(Clone)]
 pub struct Puzzle {
@@ -44,7 +45,7 @@ impl Day {
 }
 
 fn main() {
-    let mut args: Vec<String> = std::env::args().collect();
+    let args: Vec<String> = std::env::args().collect();
     if args.len() != 3 {
         println!("{}", "Please specify only the day number and puzzle number to run.".red().bold());
         return;
@@ -117,4 +118,14 @@ const DAYS: &'static [Day] = &[
             "6",
         ),
     ),
+    Day::new(
+        Puzzle::new(
+            day_2::puzzle_1,
+            "1227775554",
+        ),
+        Puzzle::new(
+            day_2::puzzle_2,
+            "4174379265"
+        )
+    )
 ];
